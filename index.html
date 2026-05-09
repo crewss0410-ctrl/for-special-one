@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Bubu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 80px;
+  font-size: 42px;
+  color: #ff4da6;
+  text-shadow: 0 0 25px #ff4da6;
+}
+
+#text {
+  margin-top: 40px;
+  font-size: 22px;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Popup */
+#popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+#popupContent {
+  background: #111;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 20px pink;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: pink;
+  color: black;
+  border-radius: 10px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Bubu ❤️</h1>
+
+<div id="text"></div>
+
+<!-- Popup -->
+<div id="popup">
+  <div id="popupContent">
+    <h2>❤️ One More Thing ❤️</h2>
+    <p>You mean more to me than I can explain.<br>
+    And I’m really lucky to have you in my life.</p>
+    <button onclick="closePopup()">Aww 😄</button>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="music" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let message = [
+"Hey Bubu...",
+"I didn’t want to wish you like everyone else.",
+"So I made something just for you 😄",
+"",
+"You’re not just someone in my life...",
+"You’ve become someone really important to me.",
+"",
+"I don’t always say it...",
+"But I truly cherish you.",
+"",
+"There’s something about you...",
+"Something rare, something real.",
+"",
+"And honestly...",
+"I feel lucky that it’s you.",
+"",
+"Out of everyone in this world...",
+"I’m really glad I found you ❤️",
+"",
+"Stay happy, keep smiling 😊",
+"",
+"Now stop smiling alone 😄",
+"Your real gift is waiting..."
+];
+
+let i = 0;
+let j = 0;
+
+function typeEffect() {
+  if (i < message.length) {
+    if (j < message[i].length) {
+      document.getElementById("text").innerHTML += message[i].charAt(j);
+      j++;
+      setTimeout(typeEffect, 40);
+    } else {
+      document.getElementById("text").innerHTML += "<br><br>";
+      j = 0;
+      i++;
+      setTimeout(typeEffect, 700);
+    }
+  } else {
+    // Show popup at end
+    setTimeout(() => {
+      document.getElementById("popup").style.display = "flex";
+    }, 1500);
+  }
+}
+
+typeEffect();
+
+// Hearts
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 12) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 300);
+
+// Close popup
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
